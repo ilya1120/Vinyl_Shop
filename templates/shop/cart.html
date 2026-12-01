@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Корзина — Сторона Б{% endblock %}
+{% block content %}
+<div class="wrap page">
+  <a class="back-link" href="{% url 'catalog' %}#catalog">← Продолжить покупки</a>
+  <div class="section-heading"><h1>Корзина</h1></div>
+  {% if rows %}
+    <div class="two-columns">
+      <section class="surface cart-list" aria-label="Пластинки в корзине">
+        {% for row in rows %}
+          <article class="cart-row">
+            {% if row.record %}
+              <img src="{{ row.record.cover_url }}" alt="" width="72" height="72">
+              <div>
+                <h2>{% if row.record.is_active %}<a href="{{ row.record.get_absolute_url }}">{{ row.record.title }}</a>{% else %}{{ row.record.title }}{% endif %}</h2>
+                <p class="muted">{{ row.record.artist }} · {{ row.record.price|floatformat:"-2g" }} ₽ за шт.</p>
+                {% if not row.available %}
+                  <p class="field-error">{% if row.record.is_active and row.record.stock %}Доступно {{ row.record.stock }} шт.{% else %}Пластинка недоступна{% endif %}</p>
+                {% endif %}
+              </div>
+            {% else %}<div><h2>Пластинка недоступна</h2></div>{% endif %}
+            <strong class="cart-total">{{ row.total|floatformat:"-2g" }} ₽</strong>
+            <div class="cart-actions">
+              {% if row.record.is_active and row.record.stock %}
+              <form method="post" action="{% url 'cart_update' row.pk %}">
+                {% csrf_token %}
+                <label class="visually-hidden" for="quantity-{{ row.pk }}">Количество {{ row.record.title }}</label>
+                <input id="quantity-{{ row.pk }}" type="number" min="1" max="{{ max_quantity }}" name="quantity" value="{{ row.quantity }}" required>
+                <button class="button button-outline">Обновить</button>
+              </form>
+              {% endif %}
+              <form method="post" action="{% url 'cart_remove' row.pk %}">
+                {% csrf_token %}<button class="text-button">Удалить</button>
+              </form>
+            </div>
+          </article>
+        {% endfor %}
+      </section>
+      <aside class="surface summary">
+        <h2>Ваш заказ</h2>
+        <div class="sum-line"><span>Товары</span><strong>{{ subtotal|floatformat:"-2g" }} ₽</strong></div>
+        <p class="muted">Способ получения выберете при оформлении заказа.</p>
+        {% if can_checkout %}
+          <a class="button" href="{% url 'checkout' %}">Оформить заказ <span aria-hidden="true">→</span></a>
+        {% else %}<p class="field-error">Измените количество или удалите недоступные пластинки.</p>{% endif %}
+      </aside>
+    </div>
+  {% else %}
+    <section class="empty-state">
+      <h2>Корзина пока пуста</h2><p>Добавьте пластинки из каталога.</p>
+      <a class="button" href="{% url 'catalog' %}#catalog">Открыть каталог <span aria-hidden="true">→</span></a>
+    </section>
+  {% endif %}
+</div>
+{% endblock %}

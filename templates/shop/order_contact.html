@@ -1,0 +1,9 @@
+<dl class="facts vertical">
+  <div><dt>Получатель</dt><dd>{{ order.recipient }}</dd></div>
+  <div><dt>Электронная почта</dt><dd>{{ order.email }}</dd></div>
+  <div><dt>Телефон</dt><dd>{{ order.phone }}</dd></div>
+  <div><dt>Способ получения</dt><dd>{{ order.get_delivery_display }}</dd></div>
+  {% if order.address %}<div><dt>Адрес</dt><dd>{{ order.address }}</dd></div>{% endif %}
+  {% if order.comment %}<div><dt>Комментарий</dt><dd>{{ order.comment|linebreaksbr }}</dd></div>{% endif %}
+  <div><dt>Оплата</dt><dd>При получении</dd></div>
+</dl>

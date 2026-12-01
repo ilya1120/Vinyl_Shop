@@ -1,0 +1,12 @@
+{% extends 'panel/base.html' %}
+{% block panel %}
+<div class="panel-stats">
+  <a class="surface" href="{% url 'panel:records' %}"><span>Пластинок в каталоге</span><strong>{{ record_count }}</strong></a>
+  <a class="surface" href="{% url 'panel:records' %}"><span>Остаток меньше 3 шт.</span><strong>{{ low_count }}</strong></a>
+  <a class="surface" href="{% url 'panel:orders' %}?status=new"><span>Новых заказов</span><strong>{{ new_count }}</strong></a>
+</div>
+<section class="surface">
+  <div class="section-heading"><h2>Последние заказы</h2><a class="text-link" href="{% url 'panel:orders' %}">Все заказы →</a></div>
+  {% include 'panel/order_table.html' %}
+</section>
+{% endblock %}

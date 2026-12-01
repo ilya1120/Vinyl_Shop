@@ -1,0 +1,14 @@
+{% if orders %}
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Заказ</th><th>Покупатель</th><th>Дата</th><th>Получение</th><th>Статус</th><th class="number">Сумма</th></tr></thead>
+      <tbody>{% for order in orders %}
+        <tr><td><a class="text-link" href="{% url 'panel:order' order.pk %}">№{{ order.pk }}</a></td>
+          <td>{{ order.recipient }}<small>{{ order.user.username }}</small></td><td>{{ order.created_at|date:"d.m.Y H:i" }}</td>
+          <td>{{ order.get_delivery_display }}</td>
+          <td><span class="status {{ order.status }}">{{ order.get_status_display }}</span></td>
+          <td class="number">{{ order.total|floatformat:"-2g" }} ₽</td></tr>
+      {% endfor %}</tbody>
+    </table>
+  </div>
+{% else %}<p class="muted">Заказы не найдены.</p>{% endif %}

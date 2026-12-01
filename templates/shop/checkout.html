@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Оформление заказа — Сторона Б{% endblock %}
+{% block content %}
+<div class="wrap page">
+  <a class="back-link" href="{% url 'cart' %}">← В корзину</a>
+  <div class="section-heading"><div><h1>Оформление заказа</h1><p>Оплата при получении.</p></div></div>
+  <div class="two-columns">
+    <form class="surface" method="post">
+      {% csrf_token %}{% include 'shop/fields.html' %}
+      <button class="button">Подтвердить заказ <span aria-hidden="true">→</span></button>
+    </form>
+    <aside class="surface summary" id="order-summary" data-subtotal="{{ subtotal|stringformat:'.2f' }}" data-courier-fee="{{ courier_fee|stringformat:'.2f' }}">
+      <h2>Состав заказа</h2>
+      {% for row in rows %}
+      <div class="sum-line"><span>{{ row.record.title }} × {{ row.quantity }}</span><strong>{{ row.total|floatformat:"-2g" }} ₽</strong></div>
+      {% endfor %}
+      <div class="sum-line"><span>Доставка</span><strong id="delivery-amount">{{ fee|floatformat:"-2g" }} ₽</strong></div>
+      <div class="sum-line sum-total"><span>Итого</span><strong id="order-amount" aria-live="polite">{{ total|floatformat:"-2g" }} ₽</strong></div>
+    </aside>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  const delivery = document.getElementById('id_delivery');
+  const orderSummary = document.getElementById('order-summary');
+  const money = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
+  function updateTotal() {
+    const fee = delivery.value === 'courier' ? Number(orderSummary.dataset.courierFee) : 0;
+    document.getElementById('delivery-amount').textContent = money.format(fee) + ' ₽';
+    document.getElementById('order-amount').textContent = money.format(Number(orderSummary.dataset.subtotal) + fee) + ' ₽';
+  }
+  delivery.addEventListener('change', updateTotal);
+  updateTotal();
+</script>
+{% endblock %}

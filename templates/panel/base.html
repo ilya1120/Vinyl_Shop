@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Панель управления — Сторона Б{% endblock %}
+{% block content %}
+<div class="wrap page panel-page">
+  <div class="panel-heading">
+    <p class="eyebrow"><span></span> Сторона Б</p>
+    <h1>Панель управления</h1>
+  </div>
+  {% with active=request.resolver_match.url_name %}
+  <nav class="panel-nav" aria-label="Разделы панели управления">
+    <a {% if active == 'dashboard' %}aria-current="page"{% endif %} href="{% url 'panel:dashboard' %}">Обзор</a>
+    <a {% if active == 'records' or active == 'record_new' or active == 'record_edit' %}aria-current="page"{% endif %} href="{% url 'panel:records' %}">Пластинки</a>
+    <a {% if active == 'genres' or active == 'genre_new' or active == 'genre_edit' %}aria-current="page"{% endif %} href="{% url 'panel:genres' %}">Жанры</a>
+    <a {% if active == 'orders' or active == 'order' %}aria-current="page"{% endif %} href="{% url 'panel:orders' %}">Заказы</a>
+  </nav>
+  {% endwith %}
+  {% block panel %}{% endblock %}
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'panel/base.html' %}
+{% block panel %}
+<section class="surface">
+  <div class="section-heading"><h2>Заказы</h2></div>
+  <form class="inline-filter" method="get">
+    <label class="visually-hidden" for="order-status">Статус заказа</label>
+    <select name="status" id="order-status">
+      <option value="">Все статусы</option>
+      {% for value, label in statuses %}<option value="{{ value }}" {% if value == status %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+    <button class="button button-outline">Показать</button>
+  </form>
+  {% include 'panel/order_table.html' with orders=page %}
+  {% include 'shop/pagination.html' %}
+</section>
+{% endblock %}

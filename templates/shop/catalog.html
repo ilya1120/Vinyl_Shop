@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="wrap catalog-page">
+  {% if show_hero %}
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-image" src="{% static 'images/vinyl-hero.webp' %}" alt="" fetchpriority="high">
+      <div class="hero-content">
+        <p class="eyebrow"><span></span> Магазин винила</p>
+        <h1 id="hero-title">Винил, который<br> хочется слушать<span>.</span></h1>
+        <p>От джаза и соула до рока и электроники. Найдите пластинку для своей коллекции.</p>
+        <a class="button" href="#catalog">Смотреть каталог <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  {% endif %}
+  <section id="catalog" class="catalog-section" aria-labelledby="catalog-title">
+    <div class="section-heading">
+      <div>
+        {% if show_hero %}<h2 id="catalog-title">Каталог пластинок</h2>{% else %}<h1 id="catalog-title">Каталог пластинок</h1>{% endif %}
+        <p>Выберите жанр или найдите любимого исполнителя.</p>
+      </div>
+      <span class="result-count">Найдено {{ page.paginator.count }}</span>
+    </div>
+    <form class="catalog-filters" method="get" action="{% url 'catalog' %}#catalog">
+      {% if genre %}<input type="hidden" name="genre" value="{{ genre.slug }}">{% endif %}
+      <label class="filter-search">
+        <span class="visually-hidden">Поиск по альбому или исполнителю</span>
+        <span class="search-icon" aria-hidden="true"></span>
+        <input type="search" name="q" placeholder="Альбом или исполнитель" maxlength="150" value="{{ search }}">
+      </label>
+      <label>
+        <span class="visually-hidden">Сортировка</span>
+        <select name="sort">
+          <option value="">По умолчанию</option>
+          <option value="recent" {% if sort == 'recent' %}selected{% endif %}>Сначала новые</option>
+          <option value="price" {% if sort == 'price' %}selected{% endif %}>Сначала дешевле</option>
+          <option value="price_desc" {% if sort == 'price_desc' %}selected{% endif %}>Сначала дороже</option>
+        </select>
+      </label>
+      <button class="button button-outline" type="submit">Найти</button>
+    </form>
+    <nav class="genre-list" aria-label="Жанры">
+      <a class="chip{% if not genre %} selected{% endif %}" {% if not genre %}aria-current="true"{% endif %} href="{% querystring genre=None page=None %}#catalog">Все жанры</a>
+      {% for choice in genres %}
+        <a class="chip{% if genre == choice %} selected{% endif %}" {% if genre == choice %}aria-current="true"{% endif %} href="{% querystring genre=choice.slug page=None %}#catalog">{{ choice.name }}</a>
+      {% endfor %}
+    </nav>
+    {% if page %}
+      <div class="records-grid">
+        {% for item in page %}
+          <article class="record-card">
+            <a class="card-cover" href="{{ item.get_absolute_url }}" aria-label="{{ item.artist }} — {{ item.title }}">
+              <img src="{{ item.cover_url }}" alt="" width="480" height="480" loading="lazy">
+            </a>
+            <div class="card-body">
+              <p class="record-meta">{{ item.genre }} <span>·</span> {{ item.format }}</p>
+              <h3><a href="{{ item.get_absolute_url }}">{{ item.title }}</a></h3>
+              <p class="record-artist">{{ item.artist }}</p>
+              <div class="card-bottom">
+                <strong>{{ item.price|floatformat:"-2g" }} ₽</strong>
+                {% if item.stock %}
+                  <form method="post" action="{% url 'cart_add' item.pk %}">
+                    {% csrf_token %}<input type="hidden" name="quantity" value="1">
+                    <button class="icon-button" aria-label="Добавить {{ item.title }} в корзину" title="В корзину">+</button>
+                  </form>
+                {% else %}<span class="muted small">Нет в наличии</span>{% endif %}
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+      {% include 'shop/pagination.html' with anchor='#catalog' %}
+    {% else %}
+      <div class="empty-state">
+        <h2>Пластинки не найдены</h2>
+        <p>Попробуйте изменить запрос или выбрать другой жанр.</p>
+        <a class="button button-outline" href="{% url 'catalog' %}#catalog">Сбросить фильтры</a>
+      </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

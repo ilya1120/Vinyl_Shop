@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Заказ №{{ order.pk }} — Сторона Б{% endblock %}
+{% block content %}
+<div class="wrap page">
+  <a class="back-link" href="{% url 'account' %}">← В личный кабинет</a>
+  <div class="section-heading">
+    <div><h1>Заказ №{{ order.pk }}</h1><p>{{ order.created_at|date:"d.m.Y H:i" }}</p></div>
+    <span class="status {{ order.status }}">{{ order.get_status_display }}</span>
+  </div>
+  <div class="two-columns">
+    <section class="surface"><h2>Состав заказа</h2>{% include 'shop/order_items.html' %}</section>
+    <aside class="surface"><h2>Получение</h2>{% include 'shop/order_contact.html' %}</aside>
+  </div>
+</div>
+{% endblock %}

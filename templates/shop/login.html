@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Вход — Сторона Б{% endblock %}
+{% block content %}
+<div class="wrap page auth-layout">
+  <section class="surface auth-card">
+    <h1>Вход</h1>
+    <p class="muted">Войдите, чтобы открыть историю покупок и оформить заказ.</p>
+    <form method="post">
+      {% csrf_token %}
+      {% include 'shop/fields.html' %}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <button class="button">Войти</button>
+    </form>
+    <p class="auth-switch">Впервые здесь? <a href="{% url 'register' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Создать аккаунт</a></p>
+  </section>
+</div>
+{% endblock %}

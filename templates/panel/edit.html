@@ -1,0 +1,11 @@
+{% extends 'panel/base.html' %}
+{% block panel %}
+<section class="surface edit-card">
+  <a class="back-link" href="{% url back %}">← К списку</a>
+  <h2>{{ heading }}</h2>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}{% include 'shop/fields.html' %}
+    <button class="button">Сохранить</button>
+  </form>
+</section>
+{% endblock %}

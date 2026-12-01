@@ -1,0 +1,20 @@
+{% extends 'panel/base.html' %}
+{% block panel %}
+<a class="back-link" href="{% url 'panel:orders' %}">← К заказам</a>
+<div class="section-heading">
+  <div><h2>Заказ №{{ order.pk }}</h2><p>{{ order.created_at|date:"d.m.Y H:i" }} · {{ order.user.username }}</p></div>
+  <span class="status {{ order.status }}">{{ order.get_status_display }}</span>
+</div>
+<div class="two-columns">
+  <section class="surface"><h2>Состав заказа</h2>{% include 'shop/order_items.html' %}</section>
+  <aside class="surface">
+    <h2>Получение</h2>{% include 'shop/order_contact.html' %}
+    {% if can_change or form.is_bound %}
+      <form class="status-form" method="post">
+        {% csrf_token %}{% include 'shop/fields.html' %}
+        {% if can_change %}<button class="button">Изменить статус</button>{% endif %}
+      </form>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

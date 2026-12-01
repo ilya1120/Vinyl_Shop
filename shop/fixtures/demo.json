@@ -1,0 +1,302 @@
+[
+  {
+    "model": "shop.genre",
+    "pk": 1,
+    "fields": {
+      "name": "Джаз",
+      "slug": "jazz"
+    }
+  },
+  {
+    "model": "shop.genre",
+    "pk": 2,
+    "fields": {
+      "name": "Соул",
+      "slug": "soul"
+    }
+  },
+  {
+    "model": "shop.genre",
+    "pk": 3,
+    "fields": {
+      "name": "Рок",
+      "slug": "rock"
+    }
+  },
+  {
+    "model": "shop.genre",
+    "pk": 4,
+    "fields": {
+      "name": "Электроника",
+      "slug": "electronic"
+    }
+  },
+  {
+    "model": "shop.genre",
+    "pk": 5,
+    "fields": {
+      "name": "Инди",
+      "slug": "indie"
+    }
+  },
+  {
+    "model": "shop.genre",
+    "pk": 6,
+    "fields": {
+      "name": "Фанк",
+      "slug": "funk"
+    }
+  },
+  {
+    "model": "shop.record",
+    "pk": 1,
+    "fields": {
+      "title": "Blue Hours",
+      "artist": "North Pier Quartet",
+      "slug": "blue-hours",
+      "genre": 1,
+      "year": 1976,
+      "format": "LP · 12″",
+      "label": "Harbour Sound",
+      "description": "Спокойный камерный джаз с контрабасом, щётками и мягким саксофоном. В записи слышно, как музыканты оставляют друг другу пространство между фразами.",
+      "price": "2790.00",
+      "stock": 8,
+      "cover": "",
+      "demo_cover": "covers/blue-hours.webp",
+      "is_active": true,
+      "created_at": "2026-11-11T10:00:00+03:00",
+      "updated_at": "2026-11-11T10:00:00+03:00"
+    }
+  },
+  {
+    "model": "shop.record",
+    "pk": 2,
+    "fields": {
+      "title": "Concrete Sun",
+      "artist": "The Ember Line",
+      "slug": "concrete-sun",
+      "genre": 3,
+      "year": 1984,
+      "format": "LP · 12″",
+      "label": "Copper Reel",
+      "description": "Гитарный рок с плотной ритм-секцией и сухим звуком студии. На второй стороне темп спадает, и на первый план выходит тёплый вокал.",
+      "price": "3190.00",
+      "stock": 5,
+      "cover": "",
+      "demo_cover": "covers/concrete-sun.webp",
+      "is_active": true,
+      "created_at": "2026-11-12T10:00:00+03:00",
+      "updated_at": "2026-11-12T10:00:00+03:00"
+    }
+  },
+  {
+    "model": "shop.record",
+    "pk": 3,
+    "fields": {
+      "title": "Soft Focus",
+      "artist": "Mara Vale",
+      "slug": "soft-focus",
+      "genre": 2,
+      "year": 1981,
+      "format": "LP · 12″",
+      "label": "Velvet Room",
+      "description": "Клавишные, живая басовая партия и многослойный бэк-вокал. Мягкий соул с медленными балладами и танцевальными вещами на второй стороне.",
+      "price": "2890.00",
+      "stock": 12,
+      "cover": "",
+      "demo_cover": "covers/soft-focus.webp",
+      "is_active": true,
+      "created_at": "2026-11-13T10:00:00+03:00",
+      "updated_at": "2026-11-13T10:00:00+03:00"
+    }
+  },
+  {
+    "model": "shop.record",
+    "pk": 4,
+    "fields": {
+      "title": "Signal Bloom",
+      "artist": "Lumen Array",
+      "slug": "signal-bloom",
+      "genre": 4,
+      "year": 2023,
+      "format": "2LP · 12″",
+      "label": "Afterimage",
+      "description": "Двойное издание электронной музыки с модульными синтезаторами. От размеренных эмбиентных треков альбом постепенно переходит к ломаному ритму.",
+      "price": "4590.00",
+      "stock": 4,
+      "cover": "",
+      "demo_cover": "covers/signal-bloom.webp",
+      "is_active": true,
+      "created_at": "2026-11-14T10:00:00+03:00",
+      "updated_at": "2026-11-14T10:00:00+03:00"
+    }
+  },
+  {
+    "model": "shop.record",
+    "pk": 5,
+    "fields": {
+      "title": "Glass Roads",
+      "artist": "Paper Coast",
+      "slug": "glass-roads",
+      "genre": 5,
+      "year": 2019,
+      "format": "LP · 12″",
+      "label": "Still Harbour",
+      "description": "Инди-альбом с прозрачными гитарами, полевой записью и короткими песнями. Тихое начало сменяется более широким и ярким звуком к концу пластинки.",
+      "price": "2490.00",
+      "stock": 9,
+      "cover": "",
+      "demo_cover": "covers/glass-roads.webp",
+      "is_active": true,
+      "created_at": "2026-11-15T10:00:00+03:00",
+      "updated_at": "2026-11-15T10:00:00+03:00"
+    }
+  },
+  {
+    "model": "shop.record",
+    "pk": 6,
+    "fields": {
+      "title": "Pocket Groove",
+      "artist": "Riverside Unit",
+      "slug": "pocket-groove",
+      "genre": 6,
+      "year": 1978,
+      "format": "LP · 12″",
+      "label": "Gold Needle",
+      "description": "Ритмичный фанк с духовой секцией, упругим басом и короткими импровизациями на клавишах.",
+      "price": "3490.00",
+      "stock": 2,
+      "cover": "",
+      "demo_cover": "covers/pocket-groove.webp",
+      "is_active": true,
+      "created_at": "2026-11-16T10:00:00+03:00",
+      "updated_at": "2026-11-16T10:00:00+03:00"
+    }
+  },
+  {
+    "model": "shop.record",
+    "pk": 7,
+    "fields": {
+      "title": "Mirror Season",
+      "artist": "Violet Fields",
+      "slug": "mirror-season",
+      "genre": 5,
+      "year": 2021,
+      "format": "LP · 12″",
+      "label": "Small Hours",
+      "description": "Независимая гитарная музыка с лёгкими синтезаторными партиями и двухголосным вокалом.",
+      "price": "2590.00",
+      "stock": 0,
+      "cover": "",
+      "demo_cover": "covers/mirror-season.webp",
+      "is_active": true,
+      "created_at": "2026-11-17T10:00:00+03:00",
+      "updated_at": "2026-11-17T10:00:00+03:00"
+    }
+  },
+  {
+    "model": "shop.record",
+    "pk": 8,
+    "fields": {
+      "title": "Night Tram",
+      "artist": "Fifth Platform",
+      "slug": "night-tram",
+      "genre": 1,
+      "year": 1994,
+      "format": "LP · 12″",
+      "label": "Harbour Sound",
+      "description": "Городской джаз с электрическим пианино и живыми барабанами. Длинные композиции записаны одним составом.",
+      "price": "2990.00",
+      "stock": 5,
+      "cover": "",
+      "demo_cover": "covers/night-tram.webp",
+      "is_active": true,
+      "created_at": "2026-11-18T10:00:00+03:00",
+      "updated_at": "2026-11-18T10:00:00+03:00"
+    }
+  },
+  {
+    "model": "shop.record",
+    "pk": 9,
+    "fields": {
+      "title": "Under Current",
+      "artist": "Lumen Array",
+      "slug": "under-current",
+      "genre": 4,
+      "year": 2025,
+      "format": "LP · 12″",
+      "label": "Afterimage",
+      "description": "Низкие синтезаторные партии, дробная перкуссия и медленно меняющиеся звуковые слои.",
+      "price": "3590.00",
+      "stock": 8,
+      "cover": "",
+      "demo_cover": "covers/under-current.webp",
+      "is_active": true,
+      "created_at": "2026-11-19T10:00:00+03:00",
+      "updated_at": "2026-11-19T10:00:00+03:00"
+    }
+  },
+  {
+    "model": "shop.record",
+    "pk": 10,
+    "fields": {
+      "title": "Velvet Dial",
+      "artist": "Mara Vale",
+      "slug": "velvet-dial",
+      "genre": 2,
+      "year": 1986,
+      "format": "LP · 12″",
+      "label": "Velvet Room",
+      "description": "Соул с упором на живой ансамбль: тёплый вокал, струнные, электрическое пианино и мелодичный бас.",
+      "price": "2790.00",
+      "stock": 3,
+      "cover": "",
+      "demo_cover": "covers/velvet-dial.webp",
+      "is_active": true,
+      "created_at": "2026-11-20T10:00:00+03:00",
+      "updated_at": "2026-11-20T10:00:00+03:00"
+    }
+  },
+  {
+    "model": "shop.record",
+    "pk": 11,
+    "fields": {
+      "title": "Red Coast",
+      "artist": "The Ember Line",
+      "slug": "red-coast",
+      "genre": 3,
+      "year": 1988,
+      "format": "LP · 12″",
+      "label": "Copper Reel",
+      "description": "Плотный рок с двумя гитарами и энергичным ритмом. На второй стороне — акустическая композиция и студийная импровизация.",
+      "price": "3290.00",
+      "stock": 11,
+      "cover": "",
+      "demo_cover": "covers/red-coast.webp",
+      "is_active": true,
+      "created_at": "2026-11-21T10:00:00+03:00",
+      "updated_at": "2026-11-21T10:00:00+03:00"
+    }
+  },
+  {
+    "model": "shop.record",
+    "pk": 12,
+    "fields": {
+      "title": "Daylight Steps",
+      "artist": "Riverside Unit",
+      "slug": "daylight-steps",
+      "genre": 6,
+      "year": 1980,
+      "format": "LP · 12″",
+      "label": "Gold Needle",
+      "description": "Фанк танцевального периода группы. На записи звучат гитара с эффектом wah-wah, духовые и перкуссия.",
+      "price": "3150.00",
+      "stock": 7,
+      "cover": "",
+      "demo_cover": "covers/daylight-steps.webp",
+      "is_active": true,
+      "created_at": "2026-11-22T10:00:00+03:00",
+      "updated_at": "2026-11-22T10:00:00+03:00"
+    }
+  }
+]
